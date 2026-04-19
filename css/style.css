@@ -1,0 +1,135 @@
+:root{
+    --background-color: #0F172A ;
+    --surfacebg:#1E293B ;
+    --addButton:#D4AF37;
+    --completeButton:#8DAA91;
+    --deleteButton:#9F1239;
+    --textColor:#F8F4E3;
+}
+
+body{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    background-color: var(--background-color);
+    color: var(--textColor);
+    width: 100%;
+    min-height: 100vh;
+    font-family: "Playfair Display", serif;
+    font-optical-sizing: auto;
+    font-weight: 500;
+    font-style: normal;
+}
+
+.main{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+}
+
+.task-display,
+.task-input{
+    background-color: var(--surfacebg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 600px;
+    padding: 20px;
+    margin: 10px;
+    border-radius: 12px;
+}
+
+#task-list{
+    width: 100%;
+    padding: 0;
+}
+
+li{
+    list-style: none;
+    border-bottom: 2px solid black;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    flex-wrap: wrap;
+    min-width: 0;
+}
+
+li span{
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+input{
+    width: 100%;
+    padding: 8px;
+    border-radius: 10px;
+    outline: none;
+}
+
+input:focus{
+    border: 2px solid blue;
+    box-shadow: 3px 3px 3px blue;
+}
+
+#addbtn{
+    background-color: var(--addButton);
+    padding: 5px;
+    width: 100%;
+    border-radius: 15px;
+    margin-top: 15px;
+    border: none;
+    color: var(--textColor);
+}
+
+.completeButton,
+.delButton{
+    padding: 9px;
+    border-radius: 15px;
+    border: none;
+    color: var(--textColor);
+    width: auto;
+    margin: 0;
+}
+
+.completeButton{
+    background-color: var(--completeButton);
+}
+
+.delButton{
+    background-color: var(--deleteButton);
+}
+
+.btn-group{
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.completeButton:hover,
+.delButton:hover,
+#addbtn:hover{
+    transform: scale(1.09);
+}
+
+@media (max-width: 480px){
+    .task-display,
+    .task-input{
+        padding: 15px;
+    }
+
+    li{
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .btn-group{
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
